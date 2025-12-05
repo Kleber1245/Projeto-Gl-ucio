@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxo - Cadastro</title>
+    <link rel="shortcut icon" href="images/barco2.png" type="image/x-icon" />
+    <link rel="stylesheet" href="css/default.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 100px; 
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0d0d0d; 
+            color: white;
+            padding: 10px 5%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        #title {
+            display: flex;
+            align-items: center;
+        }
+
+        #title img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .headtitle h1 {
+            margin: 0;
+            font-size: 1.3em;
+            color: #007bff; 
+        }
+
+        .headtitle h2 {
+            margin: 0;
+            font-size: 0.7em;
+            font-weight: normal;
+            color: white;
+        }
+
+        nav .navmenu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li {
+            padding: 0 10px; 
+            border-right: 1px solid #444; 
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li:last-child {
+            border-right: none;
+        }
+
+        nav .navmenu a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 0;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        nav .navmenu a:hover {
+            color: #007bff;
+        }
+        
+        nav .navmenu a.accent {
+            color: #007bff; 
+        }
+
+        .pagtitle {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .bgtitle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/amotor.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(60%);
+            z-index: 1;
+        }
+        
+        .pagtitle h2 {
+            position: relative;
+            z-index: 2;
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .form-title {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .form-field {
+            margin-bottom: 25px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-field input, .form-field select, .form-field textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        .form-field input.error {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .admin-toggle {
+            margin-bottom: 25px;
+        }
+
+        .admin-toggle label {
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .admin-toggle input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .photo-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .photo-option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .photo-preview {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .photo-preview img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #007bff;
+        }
+
+        .other-role {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .submit-button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        #message-box {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        #message-box.show-flex {
+            display: flex;
+        }
+        
+        #message-box > div {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            max-width: 350px;
+        }
+
+        #message-box p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        #message-box.success {
+            color: #28a745;
+        }
+
+        #message-box button {
+            padding: 10px 30px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #0d0d0d;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        footer p {
+            max-width: 30%; 
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding-bottom: 15px;
+            }
+            nav .navmenu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            nav .navmenu li {
+                border-right: none;
+                padding: 5px 10px;
+            }
+            nav .navmenu li:not(:last-child) {
+                border-right: 1px solid #444;
+            }
+            body {
+                padding-top: 100px;
+            }
+            .pagtitle {
+                height: 250px;
+            }
+            .pagtitle h2 {
+                font-size: 2em;
+            }
+            footer p {
+                max-width: 80%; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+    <header>
+        <div id="title">
+            <img src="images/barco1.png" alt="ícone de barco" />
+            <div class="headtitle">
+                <h1>Luxo</h1>
+                <h2>Aluguel de iates</h2>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="navmenu">
+                <li><a href="index.html">Página inicial</a></li>
+                <li><a href="aluguel.html">Aluguel de iates</a></li>
+                <li><a href="destinos.html">Destinos</a></li>
+                <li><a href="tripulacao.html">Tripulação</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="mensagens.html">Mensagens</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html" class="accent">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="pagtitle">
+            <div class="bgtitle"></div>
+            <h2>Cadastro</h2>
+        </div>
+
+        <div class="form-container">
+            <h1 class="form-title">Criar Conta</h1>
+            
+            <form id="cadastroForm">
+                <div class="form-field">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+                    <div class="error-message" id="nomeError"></div>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" required placeholder="Mínimo 6 caracteres" minlength="6">
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-field">
+                    <label for="confirmPassword">Confirmar Senha</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Repita a senha">
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+
+                <div class="form-field">
+                    <label>Foto de Perfil</label>
+                    <div class="photo-option">
+                        <label><input type="radio" name="hasPhoto" value="no" checked> Sem foto</label>
+                        <label><input type="radio" name="hasPhoto" value="yes"> Com foto</label>
+                    </div>
+                    <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" style="display: none;">
+                    <div class="photo-preview" id="photoPreview">
+                        <img id="previewImg" src="" alt="Pré-visualização">
+                    </div>
+                </div>
+
+                <div class="admin-toggle">
+                    <label>
+                        <input type="checkbox" id="isAdmin"> Cadastrar como Administrador
+                    </label>
+                </div>
+
+                <div class="form-field" id="roleField" style="display: none;">
+                    <label>Cargo</label>
+                    <select id="role" name="role">
+                        <option value="Vendedor">Vendedor</option>
+                        <option value="Gerente">Gerente</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                    <div class="other-role">
+                        <input type="text" id="otherRole" name="otherRole" placeholder="Especifique sua função">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button" id="cadastroBtn">Criar Conta</button>
+            </form>
+
+            <div class="login-link">
+                <p>Já tem conta? <a href="login.html">Faça login aqui</a></p>
+            </div>
+        </div>
+    </main>
+    </div>
+
+    <footer>
+        <p>© 2023 por Luxo aluguel de iates</p>
+    </footer>
+
+    <div id="message-box">
+        <div>
+            <p id="message-text"></p>
+            <button onclick="closeMessageBox()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const cadastroForm = document.getElementById('cadastroForm');
+        const messageBox = document.getElementById('message-box');
+        const messageText = document.getElementById('message-text');
+        const cadastroBtn = document.getElementById('cadastroBtn');
+        const isAdminCheckbox = document.getElementById('isAdmin');
+        const roleField = document.getElementById('roleField');
+        const roleSelect = document.getElementById('role');
+        const otherRoleInput = document.getElementById('otherRole');
+        const photoRadios = document.querySelectorAll('input[name="hasPhoto"]');
+        const profilePhotoInput = document.getElementById('profilePhoto');
+        const photoPreview = document.getElementById('photoPreview');
+        const previewImg = document.getElementById('previewImg');
+
+        function showMessageBox(message, type = 'success') {
+            messageText.textContent = message;
+            messageText.className = type;
+            messageBox.classList.add('show-flex');
+        }
+
+        function closeMessageBox() {
+            messageBox.classList.remove('show-flex');
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(fieldId + 'Error');
+            if (error) {
+                field.classList.add('error');
+                error.textContent = message;
+                error.style.display = 'block';
+            }
+        }
+
+        function clearFieldError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(fieldId + 'Error');
+            if (error) {
+                field.classList.remove('error');
+                error.style.display = 'none';
+            }
+        }
+
+        isAdminCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                roleField.style.display = 'block';
+                document.getElementById('email').placeholder = 'nome@admin.com';
+            } else {
+                roleField.style.display = 'none';
+                document.getElementById('email').placeholder = 'seu@email.com';
+            }
+            clearFieldError('email');
+        });
+
+        roleSelect.addEventListener('change', function() {
+            const otherRoleDiv = otherRoleInput.parentElement;
+            if (this.value === 'outro') {
+                otherRoleDiv.style.display = 'block';
+            } else {
+                otherRoleDiv.style.display = 'none';
+            }
+        });
+
+        photoRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'yes') {
+                    profilePhotoInput.style.display = 'block';
+                } else {
+                    profilePhotoInput.style.display = 'none';
+                    photoPreview.style.display = 'none';
+                    previewImg.src = '';
+                    profilePhotoInput.value = '';
+                }
+            });
+        });
+
+        profilePhotoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    photoPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        cadastroForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const isAdmin = isAdminCheckbox.checked;
+            const hasPhoto = document.querySelector('input[name="hasPhoto"]:checked').value === 'yes';
+
+            clearFieldError('nome');
+            clearFieldError('email');
+            clearFieldError('password');
+            clearFieldError('confirmPassword');
+
+            let hasError = false;
+            let photoData = null;
+
+            if (hasPhoto && profilePhotoInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoData = e.target.result;
+                    validateAndSave(nome, email, password, confirmPassword, isAdmin, hasPhoto, photoData);
+                };
+                reader.readAsDataURL(profilePhotoInput.files[0]);
+            } else {
+                validateAndSave(nome, email, password, confirmPassword, isAdmin, hasPhoto, photoData);
+            }
+
+            function validateAndSave(nome, email, password, confirmPassword, isAdmin, hasPhoto, photoData) {
+                if (!nome) {
+                    showFieldError('nome', 'Nome é obrigatório');
+                    hasError = true;
+                }
+
+                if (isAdmin && !email.endsWith('@admin.com')) {
+                    showFieldError('email', 'Email de administrador deve terminar com @admin.com');
+                    hasError = true;
+                }
+
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const admins = JSON.parse(localStorage.getItem('admins') || '[]');
+                const allEmails = [...users.map(u => u.email), ...admins.map(a => a.email)];
+
+                if (allEmails.includes(email)) {
+                    showFieldError('email', 'Email já cadastrado');
+                    hasError = true;
+                }
+
+                if (password.length < 6) {
+                    showFieldError('password', 'Senha deve ter pelo menos 6 caracteres');
+                    hasError = true;
+                }
+
+                if (password !== confirmPassword) {
+                    showFieldError('confirmPassword', 'Senhas não coincidem');
+                    hasError = true;
+                }
+
+                if (isAdmin) {
+                    const role = roleSelect.value;
+                    if (role === 'outro' && !otherRoleInput.value.trim()) {
+                        showFieldError('otherRole', 'Especifique sua função');
+                        hasError = true;
+                    }
+                }
+
+                if (hasError) return;
+
+                cadastroBtn.disabled = true;
+                cadastroBtn.textContent = 'Criando...';
+
+                setTimeout(() => {
+                    const newUser = {
+                        id: Date.now(),
+                        nome: nome,
+                        email: email,
+                        password: password,
+                        hasPhoto: hasPhoto,
+                        photoData: photoData
+                    };
+
+                    if (isAdmin) {
+                        newUser.role = roleSelect.value === 'outro' ? otherRoleInput.value.trim() : roleSelect.value;
+                        admins.push(newUser);
+                        localStorage.setItem('admins', JSON.stringify(admins));
+                        localStorage.setItem('loggedAdmin', JSON.stringify(newUser));
+                        localStorage.removeItem('loggedUser');
+                        showMessageBox('✅ Conta de administrador criada com sucesso!');
+                        setTimeout(() => {
+                            window.location.href = 'administrador.html';
+                        }, 2000);
+                    } else {
+                        users.push(newUser);
+                        localStorage.setItem('users', JSON.stringify(users));
+                        localStorage.setItem('loggedUser', JSON.stringify(newUser));
+                        localStorage.removeItem('loggedAdmin');
+                        showMessageBox('✅ Conta de usuário criada com sucesso!');
+                        setTimeout(() => {
+                            window.location.href = 'usuario.html';
+                        }, 2000);
+                    }
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

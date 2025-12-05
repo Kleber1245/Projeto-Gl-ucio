@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxo - Aluguel de Iates</title>
+    <link rel="shortcut icon" href="images/barco2.png" type="image/x-icon" />
+    <link rel="stylesheet" href="css/default.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 100px; 
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0d0d0d; 
+            color: white;
+            padding: 10px 5%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        #title {
+            display: flex;
+            align-items: center;
+        }
+
+        #title img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .headtitle h1 {
+            margin: 0;
+            font-size: 1.3em;
+            color: #007bff; 
+        }
+
+        .headtitle h2 {
+            margin: 0;
+            font-size: 0.7em;
+            font-weight: normal;
+            color: white;
+        }
+
+        nav .navmenu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li {
+            padding: 0 10px; 
+            border-right: 1px solid #444; 
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li:last-child {
+            border-right: none;
+        }
+
+        nav .navmenu a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 0;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        nav .navmenu a:hover {
+            color: #007bff;
+        }
+        
+        nav .navmenu a.accent {
+            color: #007bff; 
+        }
+
+        .pagtitle {
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .bgtitle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/amotor.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(60%);
+            z-index: 1;
+        }
+        
+        .pagtitle h2 {
+            position: relative;
+            z-index: 2;
+            font-size: 3.5em;
+            margin: 0;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            position: relative;
+            z-index: 2;
+            font-size: 1.5em;
+            margin-top: 10px;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .welcome-section h2 {
+            color: #007bff;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .welcome-section p {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2em;
+            color: white;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 60px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #007bff;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background-color: #0d0d0d;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        footer p {
+            max-width: 30%; 
+            margin: 0 auto 20px;
+            font-size: 0.95em;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5em;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #007bff;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding-bottom: 15px;
+            }
+            nav .navmenu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            nav .navmenu li {
+                border-right: none;
+                padding: 5px 10px;
+            }
+            nav .navmenu li:not(:last-child) {
+                border-right: 1px solid #444;
+            }
+            body {
+                padding-top: 140px;
+            }
+            .pagtitle {
+                height: 400px;
+            }
+            .pagtitle h2 {
+                font-size: 2.5em;
+            }
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .cta-button {
+                width: 250px;
+            }
+            footer p {
+                max-width: 90%; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+    <header>
+        <div id="title">
+            <img src="images/barco1.png" alt="ícone de barco" />
+            <div class="headtitle">
+                <h1>Luxo</h1>
+                <h2>Aluguel de iates</h2>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="navmenu">
+                <li><a href="index.html" class="accent">Página inicial</a></li>
+                <li><a href="aluguel.html">Aluguel de iates</a></li>
+                <li><a href="destinos.html">Destinos</a></li>
+                <li><a href="tripulacao.html">Tripulação</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="mensagens.html">Mensagens</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html">Cadastre-se</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="pagtitle">
+            <div class="bgtitle"></div>
+            <h2>Experiência de Luxo</h2>
+            <p class="hero-subtitle">Alugue iates de categoria mundial</p>
+        </div>
+
+        <div class="main-content">
+            <div class="welcome-section">
+                <h2>Bem-vindo à Luxo Iates</h2>
+                <p>Oferecemos a melhor experiência em aluguel de iates de luxo para suas férias inesquecíveis. Nossa frota exclusiva e equipe altamente qualificada garantem conforto, segurança e sofisticação em cada viagem.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚤</div>
+                    <h3>Frota Exclusiva</h3>
+                    <p>Iates de última geração com design italiano e tecnologia de ponta para máxima performance e conforto.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌊</div>
+                    <h3>Destinos Paradisíacos</h3>
+                    <p>Das águas cristalinas do Caribe às ilhas gregas, levamos você aos mais belos destinos do mundo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍✈️</div>
+                    <h3>Tripulação Profissional</h3>
+                    <p>Capitães experientes, chefs renomados e equipe 5 estrelas para atendimento personalizado.</p>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h2>Reserve Sua Aventura Agora</h2>
+                <p>Viva o luxo dos mares com a Luxo Iates. Sua viagem dos sonhos começa aqui.</p>
+                <div class="cta-buttons">
+                    <a href="aluguel.html" class="cta-button">Ver Iates</a>
+                    <a href="contato.html" class="cta-button">Fale Conosco</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+
+    <footer>
+        <p>© 2023 por Luxo aluguel de iates. Todos os direitos reservados.</p>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🐦</a>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            const loggedUser = localStorage.getItem('loggedUser');
+            const loggedAdmin = localStorage.getItem('loggedAdmin');
+            
+            if (loggedUser || loggedAdmin) {
+                const loginLi = document.querySelector('a[href="login.html"]').parentElement;
+                const cadastroLi = document.querySelector('a[href="cadastro.html"]').parentElement;
+                
+                loginLi.innerHTML = '<a href="usuario.html" style="color: #28a745 !important;">Meu Perfil</a>';
+                if (loggedAdmin) {
+                    loginLi.innerHTML = '<a href="administrador.html" style="color: #28a745 !important;">Painel Admin</a>';
+                }
+                cadastroLi.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>

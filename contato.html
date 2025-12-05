@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxo - Contato</title>
+    <link rel="shortcut icon" href="deluxo.jpg" type="image/x-icon" />
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 100px; 
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0d0d0d; 
+            color: white;
+            padding: 10px 5%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        #title {
+            display: flex;
+            align-items: center;
+        }
+
+        #title img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .headtitle h1 {
+            margin: 0;
+            font-size: 1.3em;
+            color: #007bff; 
+        }
+
+        .headtitle h2 {
+            margin: 0;
+            font-size: 0.7em;
+            font-weight: normal;
+            color: white;
+        }
+
+        nav .navmenu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li {
+            padding: 0 10px; 
+            border-right: 1px solid #444; 
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li:last-child {
+            border-right: none;
+        }
+
+        nav .navmenu a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 0;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        nav .navmenu a:hover {
+            color: #007bff;
+        }
+        
+        nav .navmenu a.accent {
+            color: #007bff; 
+        }
+
+        .pagtitle {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .bgtitle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('deluxo.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(60%);
+            z-index: 1;
+        }
+        
+        .pagtitle h2 {
+            position: relative;
+            z-index: 2;
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .form-title {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .form-field {
+            margin-bottom: 20px;
+        }
+        .form-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-field input[type="text"],
+        .form-field input[type="email"],
+        .form-field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .submit-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            background-color: #0d0d0d;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        footer p {
+            max-width: 30%; 
+            margin: 0 auto;
+        }
+
+        #message-box {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        #message-box.show-flex {
+            display: flex;
+        }
+        
+        #message-box > div {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            max-width: 350px;
+        }
+
+        #message-box p {
+            font-size: 1.1em;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding-bottom: 15px;
+            }
+            nav .navmenu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            nav .navmenu li {
+                border-right: none;
+                padding: 5px 10px;
+            }
+            nav .navmenu li:not(:last-child) {
+                border-right: 1px solid #444;
+            }
+            body {
+                padding-top: 100px;
+            }
+            .pagtitle {
+                height: 250px;
+            }
+            .pagtitle h2 {
+                font-size: 2em;
+            }
+            
+            footer p {
+                max-width: 80%; 
+                margin: 0 auto;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+    
+    <header>
+      <div id="title">
+        <img src="images/barco1.png" alt="ícone de barco" />
+        <div class="headtitle">
+          <h1>Luxo</h1>
+          <h2>Aluguel de iates</h2>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="navmenu">
+          <li><a href="index.html">Página inicial</a></li>
+          <li><a href="aluguel.html">Aluguel de iates</a></li>
+          <li><a href="destinos.html">Destinos</a></li>
+          <li><a href="tripulacao.html">Tripulação</a></li>
+          <li><a href="contato.html" class="accent">Contato</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="cadastro.html">Cadastre-se</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="pagtitle">
+        <div class="bgtitle"></div>
+        <h2>Fale Conosco</h2>
+      </div>
+
+      <div class="form-container">
+          <h1 class="form-title">Envie sua Mensagem</h1>
+          <p style="text-align: center; margin-bottom: 25px; color: gray; font-size: 0.95em;">Preencha o formulário e nossa equipe responderá em breve.</p>
+          
+          <form id="contactForm">
+              <div class="form-field">
+                  <label for="name">Seu Nome</label>
+                  <input type="text" id="name" name="name" required placeholder="Seu nome completo">
+              </div>
+
+              <div class="form-field">
+                  <label for="email">Seu Email</label>
+                  <input type="email" id="email" name="email" required placeholder="exemplo@dominio.com">
+              </div>
+
+              <div class="form-field">
+                  <label for="message">Mensagem</label>
+                  <textarea id="message" name="message" rows="5" required placeholder="Digite sua mensagem aqui..."></textarea>
+              </div>
+
+              <button type="submit" class="submit-button">
+                  Enviar Mensagem
+              </button>
+          </form>
+      </div>
+    </main>
+  
+    <footer>
+      <p>© 2023 por Luxo aluguel de iates</p>
+    </footer>
+  
+    <div id="message-box">
+        <div>
+            <p id="message-text">Mensagem enviada com sucesso!</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const messageBox = document.getElementById('message-box');
+        
+        function handleSubmissionSuccess() {
+            messageBox.classList.add('show-flex');
+            form.reset();
+
+            setTimeout(() => {
+                messageBox.classList.remove('show-flex'); 
+            }, 1500); 
+        }
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const formData = new FormData(form);
+            const newMessage = {
+                id: Date.now(),
+                name: formData.get('name'),
+                email: formData.get('email'), 
+                message: formData.get('message'),
+                timestamp: new Date().toLocaleString('pt-BR')
+            };
+
+            let messages = [];
+            const existingMessages = localStorage.getItem('messages');
+            
+            if (existingMessages) {
+                try {
+                    messages = JSON.parse(existingMessages);
+                } catch (error) {
+                    messages = [];
+                }
+            }
+
+            messages.push(newMessage);
+            localStorage.setItem('messages', JSON.stringify(messages));
+            
+            handleSubmissionSuccess();
+        });
+    </script>
+</body>
+</html>

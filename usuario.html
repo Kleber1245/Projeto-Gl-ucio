@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxo - Meu Perfil</title>
+    <link rel="shortcut icon" href="images/barco2.png" type="image/x-icon" />
+    <link rel="stylesheet" href="css/default.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 100px; 
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0d0d0d; 
+            color: white;
+            padding: 10px 5%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            box-sizing: border-box;
+        }
+
+        #title {
+            display: flex;
+            align-items: center;
+        }
+
+        #title img {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .headtitle h1 {
+            margin: 0;
+            font-size: 1.3em;
+            color: #007bff; 
+        }
+
+        .headtitle h2 {
+            margin: 0;
+            font-size: 0.7em;
+            font-weight: normal;
+            color: white;
+        }
+
+        nav .navmenu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li {
+            padding: 0 10px; 
+            border-right: 1px solid #444; 
+            display: flex;
+            align-items: center;
+        }
+
+        nav .navmenu li:last-child {
+            border-right: none;
+        }
+
+        nav .navmenu a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 0;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        nav .navmenu a:hover {
+            color: #007bff;
+        }
+        
+        nav .navmenu a.accent {
+            color: #007bff; 
+        }
+
+        .pagtitle {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .bgtitle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/amotor.jpg'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(60%);
+            z-index: 1;
+        }
+        
+        .pagtitle h2 {
+            position: relative;
+            z-index: 2;
+            font-size: 2.5em;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #007bff;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .no-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: white;
+            border: 4px solid #007bff;
+        }
+
+        .profile-name {
+            color: #007bff;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .profile-email {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .logout-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+
+        .logout-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .no-profile {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+
+        .no-profile h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #0d0d0d;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        footer p {
+            max-width: 30%; 
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding-bottom: 15px;
+            }
+            nav .navmenu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            nav .navmenu li {
+                border-right: none;
+                padding: 5px 10px;
+            }
+            nav .navmenu li:not(:last-child) {
+                border-right: 1px solid #444;
+            }
+            body {
+                padding-top: 100px;
+            }
+            .pagtitle {
+                height: 250px;
+            }
+            .pagtitle h2 {
+                font-size: 2em;
+            }
+            .profile-container {
+                margin: 20px;
+                padding: 20px;
+            }
+            footer p {
+                max-width: 80%; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+    <header>
+        <div id="title">
+            <img src="images/barco1.png" alt="ícone de barco" />
+            <div class="headtitle">
+                <h1>Luxo</h1>
+                <h2>Aluguel de iates</h2>
+            </div>
+        </div>
+
+        <nav>
+            <ul class="navmenu">
+                <li><a href="index.html">Página inicial</a></li>
+                <li><a href="aluguel.html">Aluguel de iates</a></li>
+                <li><a href="destinos.html">Destinos</a></li>
+                <li><a href="tripulacao.html">Tripulação</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="mensagens.html">Mensagens</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="pagtitle">
+            <div class="bgtitle"></div>
+            <h2>Meu Perfil</h2>
+        </div>
+
+        <div class="profile-container" id="profileContainer">
+            <div class="no-profile">
+                <h2>Faça login para ver seu perfil</h2>
+                <p><a href="login.html" style="color: #007bff; text-decoration: none; font-weight: bold;">Ir para login</a></p>
+            </div>
+        </div>
+    </main>
+    </div>
+
+    <footer>
+        <p>© 2023 por Luxo aluguel de iates</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            const loggedUser = localStorage.getItem('loggedUser');
+            const profileContainer = document.getElementById('profileContainer');
+            
+            if (loggedUser) {
+                try {
+                    const user = JSON.parse(loggedUser);
+                    const avatarElement = user.hasPhoto && user.photoData ? 
+                        `<img src="${user.photoData}" alt="Foto de perfil" class="profile-avatar">` : 
+                        `<div class="no-avatar">${user.nome.charAt(0).toUpperCase()}</div>`;
+                    
+                    profileContainer.innerHTML = `
+                        <div class="profile-header">
+                            ${avatarElement}
+                            <h1 class="profile-name">${user.nome}</h1>
+                            <p class="profile-email">${user.email}</p>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <div class="info-card">
+                                <div class="info-label">Status da Conta</div>
+                                <div class="info-value">Usuário Verificado ✅</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">Data de Cadastro</div>
+                                <div class="info-value">${new Date(user.id).toLocaleDateString('pt-BR')}</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">Foto de Perfil</div>
+                                <div class="info-value">${user.hasPhoto ? 'Foto personalizada ativa 📸' : 'Sem foto de perfil'}</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-label">Tipo de Conta</div>
+                                <div class="info-value">Usuário Comum</div>
+                            </div>
+                        </div>
+                        
+                        <div class="logout-section">
+                            <button class="logout-btn" onclick="logout()">Sair da Conta</button>
+                        </div>
+                    `;
+                } catch (e) {
+                    console.error('Erro ao carregar perfil:', e);
+                    profileContainer.innerHTML = '<div class="no-profile"><h2>Erro ao carregar perfil</h2><p><a href="login.html">Fazer login novamente</a></p></div>';
+                }
+            }
+        };
+
+        function logout() {
+            if (confirm('Deseja realmente sair da sua conta?')) {
+                localStorage.removeItem('loggedUser');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
